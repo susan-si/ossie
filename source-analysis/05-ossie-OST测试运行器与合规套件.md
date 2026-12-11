@@ -667,31 +667,53 @@ python compliance/portability/grader/grade.py --input compliance/portability/m3/
   --returned returned.ossie.yaml --converter dbt --json
 ```
 
-自己写一个最小脚本 `my.ost`：
+自己写一个最小脚本 `my.ost`（本次分析中实测可运行）：
 
 ```
 connect("empty");
 CREATE TABLE t AS SELECT * FROM (VALUES (1, 10.0), (2, NULL)) v(k, x);
 modelInline("m", {|
-version: "0.3"
-semantic_model:
-  - name: m
-    datasets:
-      - name: t
-        source: t
-        primary_key: [k]
-        fields:
-          - {name: k, expression: {dialects: [{dialect: OSSIE_SQL_2026, expression: k}]}}
-          - {name: x, expression: {dialects: [{dialect: OSSIE_SQL_2026, expression: x}]}}
-        metrics:
-          - {name: total, expression: {dialects: [{dialect: OSSIE_SQL_2026, expression: SUM(x)}]}}
+version: 0.3.0.dev0
+name: m
+datasets:
+  - name: t
+    source: t
+    primary_key: [k]
+    fields:
+      - name: k
+        expression:
+          sql: k
+      - name: x
+        expression:
+          sql: x
+    metrics:
+      - name: total
+        expression:
+          sql: SUM(x)
 |});
 executeExpand(SELECT AGG(total) AS total FROM m.t);
 ```
 
-第一次运行没有期望块，会失败。打开 `target/ost/my.ost`，里面已经写好了实际输出。确认它正确后，用 `--update` 把它固化下来，就得到一个新测试。这就是 golden file 测试的工作流。
+第一次运行时 `executeExpand` 后面没有期望块，所以失败（exit=1），运行器打印的 diff 正好是它算出来的结果：
 
-> 上面 YAML 里的字段写法只是示意。准确的字段结构以 01 篇和 `examples/` 为准，最省事的办法是直接复制 `compliance/query/scott/scott_model.ossie.yaml` 的格式。
+```
+ost: there were failures
+diff -u my.ost target/ost/my.ost
+@@ -20,3 +20,13 @@
+ executeExpand(SELECT AGG(total) AS total FROM m.t);
++> {_|
++SELECT
++  SUM(x) AS total
++FROM t
++|_} : string
+++-------+
++| total |
+++-------+
++|  10.0 |
+++-------+
+```
+
+确认结果正确（NULL 被 SUM 忽略，所以是 10.0）后，用 `--update` 写回脚本，新测试就固化下来了。这就是 golden file 测试的工作流。
 
 ---
 
