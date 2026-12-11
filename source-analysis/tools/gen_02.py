@@ -28,7 +28,7 @@ def fanout_chasm():
 
 
 def l2_evaluation():
-    d = Diagram(1260, 600, "L2 measure 求值：参考策略（relational_semantics.md §9）", "每个 measure 在自己的源行上“先按行身份 k 去重，再聚合”")
+    d = Diagram(1260, 600, "L2 measure 求值：参考策略（relational_semantics.md 第 9 节）", "每个 measure 在自己的源行上“先按行身份 k 去重，再聚合”")
     d.box(20, 90, 260, 120, ["① 定义 measure", "METRIC(SUM(amount))", "AS total_revenue", "源行 = 定义处 FROM 的行", "行身份 k = primary_key"], "purple", 12)
     d.box(320, 90, 300, 120, ["② 消费者查询（任意 SQL）", "SELECT c.region,", "  AGG(o.total_revenue)", "FROM orders o JOIN items i …", "LEFT JOIN customers c … GROUP BY 1"], "blue", 12, mono=False)
     d.arrow(280, 150, 320, 150)
@@ -44,7 +44,7 @@ def l2_evaluation():
     d.arrow(380, 370, 420, 370)
     d.arrow(840, 370, 880, 370)
     d.path([(800, 238), (800, 280), (630, 280), (630, 300)], None, "#8a94a6")
-    d.note(20, 470, 1220, 110, ["要点", "· ANY_VALUE 安全：聚合参数在函数上依赖于 k（规范 §3.2 行身份定义）；COUNT(*) 也先缩减为每 k 一行，因此数的是“不同源行”", "· 输入集为空的组保留，取聚合的空输入值：SUM/AVG → NULL，COUNT → 0（NORTH 行）", "· 参考实现：ost/src/ossie_ost/expander.py::_expand_join 读取数据集 primary_key 作为 k，生成 joined CTE + spine + 相关子查询，在 DuckDB 上执行"], 13)
+    d.note(20, 470, 1220, 110, ["要点", "· ANY_VALUE 安全：聚合参数在函数上依赖于 k（规范 第 3.2 节 行身份定义）；COUNT(*) 也先缩减为每 k 一行，因此数的是“不同源行”", "· 输入集为空的组保留，取聚合的空输入值：SUM/AVG → NULL，COUNT → 0（NORTH 行）", "· 参考实现：ost/src/ossie_ost/expander.py::_expand_join 读取数据集 primary_key 作为 k，生成 joined CTE + spine + 相关子查询，在 DuckDB 上执行"], 13)
     d.save("02-l2-evaluation.svg")
 
 
@@ -71,11 +71,11 @@ def l2_types():
 
 
 def l3_lowering():
-    d = Diagram(1260, 720, "L3 宽表查询的降级（lowering）流程", "wide_table_semantics.md §5；参考实现 ost/src/ossie_ost/lowering.py")
+    d = Diagram(1260, 720, "L3 宽表查询的降级（lowering）流程", "wide_table_semantics.md 第 5 节；参考实现 ost/src/ossie_ost/lowering.py")
     d.box(20, 90, 300, 140, ["宽表查询（JSON 绑定）", '{ "dimensions": ["customers.region"],', '  "metrics": ["orders.total_revenue",', '              "returns.total_returns"],', '  "filter": "customers.segment = \'SMB\'" }'], "dark", 12, align="start", mono=True)
-    steps = [("§3 校验", "错误码 1–9：格式、名字、过滤、别名"), ("§5.2 拆组件", "数据集级指标 = 1 个组件；模型级：每个聚合 1 个"),
-             ("§5.3 可达性", "维度/过滤数据集须从每个家数据集可达"), ("§5.4 分支", "同一家数据集的组件 = 一个分支"),
-             ("§5.5 合并", "keys = 各分支维度元组 UNION；缺失 → 空输入值")]
+    steps = [("第 3 节 校验", "错误码 1–9：格式、名字、过滤、别名"), ("第 5.2 节 拆组件", "数据集级指标 = 1 个组件；模型级：每个聚合 1 个"),
+             ("第 5.3 节 可达性", "维度/过滤数据集须从每个家数据集可达"), ("第 5.4 节 分支", "同一家数据集的组件 = 一个分支"),
+             ("第 5.5 节 合并", "keys = 各分支维度元组 UNION；缺失 → 空输入值")]
     y = 90
     for i, (a, b) in enumerate(steps):
         d.box(370, y, 360, 52, [a, b], ["blue", "purple", "teal", "orange", "green"][i], 12)

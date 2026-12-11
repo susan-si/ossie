@@ -2,7 +2,7 @@
 <defs><filter id="sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.6" flood-color="#1f2533" flood-opacity="0.16"/></filter><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/></marker><marker id="m0s" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a5568"/></marker></defs>
 <rect x="0" y="0" width="1260" height="720" fill="#ffffff"/>
 <text x="630.0" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f2533">L3 宽表查询的降级（lowering）流程</text>
-<text x="630.0" y="62" text-anchor="middle" font-size="13" fill="#5b6475">wide_table_semantics.md §5；参考实现 ost/src/ossie_ost/lowering.py</text>
+<text x="630.0" y="62" text-anchor="middle" font-size="13" fill="#5b6475">wide_table_semantics.md 第 5 节；参考实现 ost/src/ossie_ost/lowering.py</text>
 <rect x="20" y="90" width="300" height="140" rx="10" fill="#2d3340" stroke="#2d3340" stroke-width="1.6" filter="url(#sh)"/>
 <text xml:space="preserve" x="34.0" y="131.8" text-anchor="start" font-size="13" font-weight="700" fill="#ffffff" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace">宽表查询（JSON 绑定）</text>
 <text xml:space="preserve" x="34.0" y="148.0" text-anchor="start" font-size="12" font-weight="400" fill="#ffffff" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace">{ &quot;dimensions&quot;: [&quot;customers.region&quot;],</text>
@@ -10,23 +10,23 @@
 <text xml:space="preserve" x="34.0" y="180.4" text-anchor="start" font-size="12" font-weight="400" fill="#ffffff" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace">              &quot;returns.total_returns&quot;],</text>
 <text xml:space="preserve" x="34.0" y="196.6" text-anchor="start" font-size="12" font-weight="400" fill="#ffffff" font-family="'JetBrains Mono','SFMono-Regular',Consolas,'Liberation Mono',monospace">  &quot;filter&quot;: &quot;customers.segment = &#x27;SMB&#x27;&quot; }</text>
 <rect x="370" y="90" width="360" height="52" rx="10" fill="#e8f1fd" stroke="#3b7dd8" stroke-width="1.6" filter="url(#sh)"/>
-<text xml:space="preserve" x="550.0" y="112.1" text-anchor="middle" font-size="13" font-weight="700" fill="#123c73">§3 校验</text>
+<text xml:space="preserve" x="550.0" y="112.1" text-anchor="middle" font-size="13" font-weight="700" fill="#123c73">第 3 节 校验</text>
 <text xml:space="preserve" x="550.0" y="128.3" text-anchor="middle" font-size="12" font-weight="400" fill="#123c73">错误码 1–9：格式、名字、过滤、别名</text>
 <line x1="550.0" y1="142.0" x2="550.0" y2="152.0" stroke="#4a5568" stroke-width="1.8" marker-end="url(#m0)"/>
 <rect x="370" y="152" width="360" height="52" rx="10" fill="#f1ebfb" stroke="#7b4fc9" stroke-width="1.6" filter="url(#sh)"/>
-<text xml:space="preserve" x="550.0" y="174.1" text-anchor="middle" font-size="13" font-weight="700" fill="#3e2170">§5.2 拆组件</text>
+<text xml:space="preserve" x="550.0" y="174.1" text-anchor="middle" font-size="13" font-weight="700" fill="#3e2170">第 5.2 节 拆组件</text>
 <text xml:space="preserve" x="550.0" y="190.3" text-anchor="middle" font-size="12" font-weight="400" fill="#3e2170">数据集级指标 = 1 个组件；模型级：每个聚合 1 个</text>
 <line x1="550.0" y1="204.0" x2="550.0" y2="214.0" stroke="#4a5568" stroke-width="1.8" marker-end="url(#m0)"/>
 <rect x="370" y="214" width="360" height="52" rx="10" fill="#e3f6f6" stroke="#1f9a9a" stroke-width="1.6" filter="url(#sh)"/>
-<text xml:space="preserve" x="550.0" y="236.1" text-anchor="middle" font-size="13" font-weight="700" fill="#0d4d4d">§5.3 可达性</text>
+<text xml:space="preserve" x="550.0" y="236.1" text-anchor="middle" font-size="13" font-weight="700" fill="#0d4d4d">第 5.3 节 可达性</text>
 <text xml:space="preserve" x="550.0" y="252.3" text-anchor="middle" font-size="12" font-weight="400" fill="#0d4d4d">维度/过滤数据集须从每个家数据集可达</text>
 <line x1="550.0" y1="266.0" x2="550.0" y2="276.0" stroke="#4a5568" stroke-width="1.8" marker-end="url(#m0)"/>
 <rect x="370" y="276" width="360" height="52" rx="10" fill="#fff2e2" stroke="#e08a1e" stroke-width="1.6" filter="url(#sh)"/>
-<text xml:space="preserve" x="550.0" y="298.1" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4300">§5.4 分支</text>
+<text xml:space="preserve" x="550.0" y="298.1" text-anchor="middle" font-size="13" font-weight="700" fill="#7a4300">第 5.4 节 分支</text>
 <text xml:space="preserve" x="550.0" y="314.3" text-anchor="middle" font-size="12" font-weight="400" fill="#7a4300">同一家数据集的组件 = 一个分支</text>
 <line x1="550.0" y1="328.0" x2="550.0" y2="338.0" stroke="#4a5568" stroke-width="1.8" marker-end="url(#m0)"/>
 <rect x="370" y="338" width="360" height="52" rx="10" fill="#e7f6ec" stroke="#2f9e5b" stroke-width="1.6" filter="url(#sh)"/>
-<text xml:space="preserve" x="550.0" y="360.1" text-anchor="middle" font-size="13" font-weight="700" fill="#145a32">§5.5 合并</text>
+<text xml:space="preserve" x="550.0" y="360.1" text-anchor="middle" font-size="13" font-weight="700" fill="#145a32">第 5.5 节 合并</text>
 <text xml:space="preserve" x="550.0" y="376.3" text-anchor="middle" font-size="12" font-weight="400" fill="#145a32">keys = 各分支维度元组 UNION；缺失 → 空输入值</text>
 <line x1="320.0" y1="160.0" x2="370.0" y2="116.0" stroke="#4a5568" stroke-width="1.8" marker-end="url(#m0)"/>
 <rect x="780" y="90" width="460" height="120" rx="10" fill="#fff2e2" stroke="#e08a1e" stroke-width="1.6" filter="url(#sh)"/>
